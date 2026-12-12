@@ -31,7 +31,7 @@ A modern AI chat application built with React and TypeScript. It supports multip
 Node.js 20+ recommended (Cloudflare Pages also works best with Node 20). An .nvmrc (20.14.0) is included.
 
 1) Install deps
-- npm ci
+- npm install
 
 2) Start dev server
 - npm run dev
@@ -68,12 +68,12 @@ Tip: A Cloudflare Workers proxy template is available under cf-worker/. See “C
 
 ## Cloudflare Pages Deployment
 - Node version: 20 recommended (set in Pages build settings)
-- Build command: npm ci && npm run build
+- Build command: npm install && npm run build
 - Output directory: dist
 
 Environment variables
 - For quick trials, you can store keys in the browser via “API Key Settings”. For production, prefer Workers proxy to hide keys.
-- If you need build‑time injection (Vite define/import.meta.env), set them as Build Env Vars in Pages (e.g., GEMINI_API_KEY).
+- Keep shared keys out of the Pages build. Values injected by Vite can be read in browser bundles.
 - If you only use client‑side keys or Workers proxy, no LLM keys are required in Pages.
 
 ## Cloudflare Workers Proxy (Recommended)

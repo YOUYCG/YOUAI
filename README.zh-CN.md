@@ -31,7 +31,7 @@
 建议 Node.js 20+（Cloudflare Pages 也推荐 Node 20）。项目根目录附带 .nvmrc（20.14.0）。
 
 1) 安装依赖
-- npm ci
+- npm install
 
 2) 启动开发服务器
 - npm run dev
@@ -68,12 +68,12 @@
 
 ## Cloudflare Pages 部署
 - Node 版本：建议 20（在 Pages 构建设置中指定）
-- 构建命令：npm ci && npm run build
+- 构建命令：npm install && npm run build
 - 输出目录：dist
 
 关于环境变量
 - 前端可直接在浏览器保存 Key（localStorage，便于试用）；生产建议改用 Workers 代理隐藏 Key
-- 如需“构建期注入”（Vite define/import.meta.env），在 Pages 的“构建环境变量”中设置（如 GEMINI_API_KEY）
+- 请勿在 Pages 构建环境中注入共享密钥。Vite 会将引用的值写入浏览器可读取的脚本。
 - 若仅使用浏览器本地 Key 或 Workers 代理，可不在 Pages 配置 LLM 密钥
 
 ## Cloudflare Workers 代理（推荐）
